@@ -1,21 +1,41 @@
 {
   "manifest_version": 3,
   "name": "GitHub Repo Size & File Stats",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Press a shortcut on any GitHub repo page to see its size, file count and a breakdown of code, tests, docs, config and assets.",
   "permissions": ["activeTab", "scripting", "storage"],
-  "host_permissions": ["https://api.github.com/*"],
-  "background": { "service_worker": "background.js" },
+  "host_permissions": ["https://api.github.com/*", "https://github.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_title": "Show repo size (Alt+Shift+S)",
-    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
-  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "commands": {
     "show-repo-size": {
-      "suggested_key": { "default": "Alt+Shift+S", "mac": "Alt+Shift+S" },
+      "suggested_key": {
+        "default": "Alt+Shift+F",
+        "mac": "Alt+Shift+F"
+      },
       "description": "Show size and file stats for the current GitHub repo"
     }
   },
-  "options_page": "options.html"
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["hotkey.js"],
+      "run_at": "document_start"
+    }
+  ]
 }
