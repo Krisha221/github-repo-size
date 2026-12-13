@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>GitHub Repo Size – Options</title>
+<style>
+  body { font: 14px/1.5 -apple-system, Segoe UI, sans-serif; max-width: 560px; margin: 32px auto; padding: 0 16px; color: #1f2328; }
+  input { width: 100%; padding: 8px; font: inherit; border: 1px solid #d0d7de; border-radius: 6px; box-sizing: border-box; }
+  button { margin-top: 10px; padding: 6px 14px; font: inherit; border-radius: 6px; border: 1px solid #1f883d; background: #1f883d; color: #fff; cursor: pointer; }
+  .hint { color: #59636e; font-size: 13px; }
+  #status { margin-left: 8px; color: #1a7f37; }
+</style>
+</head>
+<body>
+  <h2>GitHub Repo Size</h2>
+  <p class="hint">Without a token GitHub allows 60 API requests an hour, and private repos can't be read. Each lookup uses about 3 requests. A token raises the limit to 5,000 an hour.</p>
+  <label for="token"><b>GitHub personal access token</b> (optional)</label>
+  <input id="token" type="password" placeholder="github_pat_… or ghp_…">
+  <p class="hint">For public repos a fine-grained token with no extra permissions is enough. For private repos, grant read-only "Contents" and "Metadata" access. The token is stored only in your browser's extension storage.</p>
+  <button id="save">Save</button><span id="status"></span>
+  <p class="hint">Change the keyboard shortcut at <b>chrome://extensions/shortcuts</b> (default: Alt+Shift+S).</p>
+  <script src="options.js"></script>
+</body>
+</html>
